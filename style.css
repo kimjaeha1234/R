@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Jua&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Vibrant, Youthful, Trustworthy Palette */
+  /* Primary: Indigo/Purple - Represents modern tech/data */
+  --primary: 250 84% 54%;
+  --primary-foreground: 0 0% 100%;
+  
+  /* Secondary: Soft Blue-Grey */
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  
+  /* Backgrounds */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  
+  /* Cards & Surfaces */
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  
+  /* UI Elements */
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 250 84% 96%;
+  --accent-foreground: 250 84% 54%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 250 84% 54%;
+  
+  /* Status Colors */
+  --safe: 142 76% 36%;
+  --warning: 38 92% 50%;
+  --danger: 0 84% 60%;
+  --extreme: 262 83% 58%;
+
+  --radius: 1rem;
+  
+  /* Fonts */
+  --font-sans: 'Noto Sans KR', 'DM Sans', sans-serif;
+  --font-display: 'Jua', 'Outfit', sans-serif;
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 250 84% 64%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 250 84% 64%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom Utilities */
+.text-safe { color: hsl(var(--safe)); }
+.bg-safe { background-color: hsl(var(--safe)); }
+.text-warning { color: hsl(var(--warning)); }
+.bg-warning { background-color: hsl(var(--warning)); }
+.text-danger { color: hsl(var(--danger)); }
+.bg-danger { background-color: hsl(var(--danger)); }
+.text-extreme { color: hsl(var(--extreme)); }
+.bg-extreme { background-color: hsl(var(--extreme)); }
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl shadow-black/5;
+}
+
+/* Smooth gradients for charts */
+.gradient-safe { background: linear-gradient(135deg, hsl(142, 76%, 36%), hsl(142, 76%, 46%)); }
+.gradient-warning { background: linear-gradient(135deg, hsl(38, 92%, 50%), hsl(38, 92%, 60%)); }
+.gradient-danger { background: linear-gradient(135deg, hsl(0, 84%, 60%), hsl(0, 84%, 70%)); }
